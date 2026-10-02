@@ -19,7 +19,7 @@ import {
   FLAG_DERIVE_KEY_MATERIAL,
 } from "./constants";
 import { compressCV, IV_PTR } from "./compress";
-import { compress4Chunks, compress2Chunks } from "./compress_simd";
+import { compressChunks } from "./compress_simd";
 
 const CHUNK_CV_V: usize = memory.data(32);
 const BLOCK_BUF_V: usize = memory.data(64);
@@ -176,12 +176,13 @@ export class HasherSimd {
     // `>` not `>=`: keep at least one block back so finalize() can tag the
     // final chunk with ROOT.
     while (this.blocksCompressed == 0 && remaining > 4 * CHUNK_LEN) {
-      compress4Chunks(
+      compressChunks(
         ptr,
         this._keyBuf(),
         this.chunkCounter,
         this.flags,
         this._simdOut(),
+        4,
       );
       for (let k: i32 = 0; k < 4; k++) {
         const src = this._simdOut() + <usize>k * 32;
@@ -197,12 +198,13 @@ export class HasherSimd {
 
     // Degree-2 tail: 2 chunks at a time once fewer than 4 remain. Same `>` rule.
     while (this.blocksCompressed == 0 && remaining > 2 * CHUNK_LEN) {
-      compress2Chunks(
+      compressChunks(
         ptr,
         this._keyBuf(),
         this.chunkCounter,
         this.flags,
         this._simdOut(),
+        2,
       );
       for (let k: i32 = 0; k < 2; k++) {
         const src = this._simdOut() + <usize>k * 32;
@@ -493,7 +495,7 @@ function vUpdate(ptr: usize, len: usize): void {
   // `>` not `>=`: keep at least one block back so finalize() can tag the
   // final chunk with ROOT.
   while (vBlocksCompressed == 0 && remaining > 4 * CHUNK_LEN) {
-    compress4Chunks(ptr, KEY_BUF_V, vChunkCounter, vFlags, SIMD_OUT_V);
+    compressChunks(ptr, KEY_BUF_V, vChunkCounter, vFlags, SIMD_OUT_V, 4);
     for (let k: i32 = 0; k < 4; k++) {
       const src = SIMD_OUT_V + <usize>k * 32;
       const dst = CV_STACK_V + <usize>vCvStackLen * 32;
@@ -508,7 +510,7 @@ function vUpdate(ptr: usize, len: usize): void {
 
   // Degree-2 tail: 2 chunks at a time once fewer than 4 remain. Same `>` rule.
   while (vBlocksCompressed == 0 && remaining > 2 * CHUNK_LEN) {
-    compress2Chunks(ptr, KEY_BUF_V, vChunkCounter, vFlags, SIMD_OUT_V);
+    compressChunks(ptr, KEY_BUF_V, vChunkCounter, vFlags, SIMD_OUT_V, 2);
     for (let k: i32 = 0; k < 2; k++) {
       const src = SIMD_OUT_V + <usize>k * 32;
       const dst = CV_STACK_V + <usize>vCvStackLen * 32;
