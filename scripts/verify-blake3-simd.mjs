@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Cross-validates our SIMD AssemblyScript BLAKE3 against @noble/hashes.
-// Focuses on lengths ≥ 4096 where the SIMD path activates.
+// Includes the boundaries of the mixed SIMD/scalar path.
 
 import { blake3 } from "@noble/hashes/blake3.js";
 import { readFileSync } from "fs";
@@ -55,10 +55,17 @@ const testLens = [
   3073,
   4096,
   4097,
-  4096 + 1024,
-  6144,
-  7168,
-  8192,
+  5 * 1024 - 1,
+  5 * 1024,
+  5 * 1024 + 1,
+  6 * 1024 - 1,
+  6 * 1024,
+  6 * 1024 + 1,
+  7 * 1024 - 1,
+  7 * 1024,
+  7 * 1024 + 1,
+  8 * 1024 - 1,
+  8 * 1024,
   8193,
   16383,
   16384,

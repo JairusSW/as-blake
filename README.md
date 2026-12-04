@@ -109,7 +109,11 @@ Throughput at 1 MiB on an AMD Ryzen 7800X3D:
 | WAVM | 957 MB/s | 2954 MB/s | 3.1x |
 | wazero | 896 MB/s | 1369 MB/s | 1.5x |
 
-The SIMD path uses a degree-4 kernel above 4 KiB and a degree-2 kernel in the 2-4 KiB range. Smaller inputs use the SWAR stream.
+The SIMD path uses four-wide batches above 4 KiB and a two-chunk kernel for the
+tail. One-shot inputs in the ranges (5 KiB, 6 KiB] and (7 KiB, 8 KiB] compress
+one scalar chunk alongside four SIMD chunks, saving a scalar pass in the tail.
+This size-based schedule is the default on both ARM64 and x64. Inputs up to
+2 KiB use the scalar stream.
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/JairusSW/as-blake/refs/heads/docs/charts/v0.1.0/04-914834e/blake3-wavm.png" alt="dtoa (f64) latency vs the AssemblyScript stdlib, by input complexity">

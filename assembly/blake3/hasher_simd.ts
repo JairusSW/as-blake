@@ -19,7 +19,11 @@ import {
   FLAG_DERIVE_KEY_MATERIAL,
 } from "./constants";
 import { compressCV, IV_PTR } from "./compress";
-import { compress4Chunks, compress2Chunks } from "./compress_simd";
+import {
+  compress2Chunks,
+  compress4Chunks,
+  compress5Chunks,
+} from "./compress_simd";
 
 const CHUNK_CV_V: usize = memory.data(32);
 const BLOCK_BUF_V: usize = memory.data(64);
@@ -28,7 +32,10 @@ const PARENT_BUF_V: usize = memory.data(64);
 const MERGE_TMP_V: usize = memory.data(32);
 const CTX_KEY_V: usize = memory.data(32);
 const KEY_BUF_V: usize = memory.data(32);
-const SIMD_OUT_V: usize = memory.data(4 * 32);
+// @ts-expect-error: ASC_FEATURE_SIMD is provided by the compiler.
+const SIMD_OUT_V: usize = memory.data(
+  (isDefined(ASC_FEATURE_SIMD) && ASC_FEATURE_SIMD != 0 ? 5 : 4) * 32,
+);
 
 export class HasherSimd {
   private chunkCVBuf: ArrayBuffer = new ArrayBuffer(32);
@@ -473,6 +480,18 @@ function vCompressBlockDirect(srcPtr: usize, isLast: bool): void {
   if (vBlocksCompressed == 16) vFinalizeChunk();
 }
 
+
+@inline function vPushChunkBatch(chunks: i32): void {
+  for (let k: i32 = 0; k < chunks; k++) {
+    const src = SIMD_OUT_V + <usize>k * 32;
+    const dst = CV_STACK_V + <usize>vCvStackLen * 32;
+    memory.copy(dst, src, 32);
+    vCvStackLen++;
+    vChunkCounter++;
+    vMergeSubtrees(vChunkCounter);
+  }
+}
+
 function vUpdate(ptr: usize, len: usize): void {
   let remaining = len;
 
@@ -492,31 +511,31 @@ function vUpdate(ptr: usize, len: usize): void {
 
   // `>` not `>=`: keep at least one block back so finalize() can tag the
   // final chunk with ROOT.
-  while (vBlocksCompressed == 0 && remaining > 4 * CHUNK_LEN) {
-    compress4Chunks(ptr, KEY_BUF_V, vChunkCounter, vFlags, SIMD_OUT_V);
-    for (let k: i32 = 0; k < 4; k++) {
-      const src = SIMD_OUT_V + <usize>k * 32;
-      const dst = CV_STACK_V + <usize>vCvStackLen * 32;
-      memory.copy(dst, src, 32);
-      vCvStackLen++;
-      vChunkCounter++;
-      vMergeSubtrees(vChunkCounter);
+  if (vBlocksCompressed == 0 && remaining > 4 * CHUNK_LEN) {
+    // With five or seven chunks before the final chunk, the mixed batch
+    // absorbs a chunk that would otherwise be hashed by itself in the tail.
+    if (
+      (remaining > 5 * CHUNK_LEN && remaining <= 6 * CHUNK_LEN) ||
+      (remaining > 7 * CHUNK_LEN && remaining <= 8 * CHUNK_LEN)
+    ) {
+      compress5Chunks(ptr, KEY_BUF_V, vChunkCounter, vFlags, SIMD_OUT_V);
+      vPushChunkBatch(5);
+      ptr += 5 * CHUNK_LEN;
+      remaining -= 5 * CHUNK_LEN;
+    } else {
+      do {
+        compress4Chunks(ptr, KEY_BUF_V, vChunkCounter, vFlags, SIMD_OUT_V);
+        vPushChunkBatch(4);
+        ptr += 4 * CHUNK_LEN;
+        remaining -= 4 * CHUNK_LEN;
+      } while (remaining > 4 * CHUNK_LEN);
     }
-    ptr += 4 * CHUNK_LEN;
-    remaining -= 4 * CHUNK_LEN;
   }
 
   // Degree-2 tail: 2 chunks at a time once fewer than 4 remain. Same `>` rule.
   while (vBlocksCompressed == 0 && remaining > 2 * CHUNK_LEN) {
     compress2Chunks(ptr, KEY_BUF_V, vChunkCounter, vFlags, SIMD_OUT_V);
-    for (let k: i32 = 0; k < 2; k++) {
-      const src = SIMD_OUT_V + <usize>k * 32;
-      const dst = CV_STACK_V + <usize>vCvStackLen * 32;
-      memory.copy(dst, src, 32);
-      vCvStackLen++;
-      vChunkCounter++;
-      vMergeSubtrees(vChunkCounter);
-    }
+    vPushChunkBatch(2);
     ptr += 2 * CHUNK_LEN;
     remaining -= 2 * CHUNK_LEN;
   }

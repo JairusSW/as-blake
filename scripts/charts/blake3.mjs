@@ -8,10 +8,12 @@ import {
 // x-axis groups: payload size → display label (size shown beneath the name).
 const SIZES = {
   "64b": "64 B",
-  "1k": "1 KB",
-  "4k": "4 KB",
-  "64k": "64 KB",
-  "1m": "1 MB",
+  "1k": "1 KiB",
+  "4k": "4 KiB",
+  "6k": "6 KiB",
+  "8k": "8 KiB",
+  "64k": "64 KiB",
+  "1m": "1 MiB",
 };
 
 const OUTPUT_FILE = withRuntime("./charts/blake3.png");

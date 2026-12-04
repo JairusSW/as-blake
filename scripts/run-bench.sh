@@ -75,9 +75,9 @@ done
 # Compile flags that enable the heap-analyzer transform + the BENCH_TRACK_MEMORY
 # compile-time guard inside bench.ts. Without --memory the bench loop skips all
 # memory-tracking work entirely.
-MEMORY_ASC_ARGS=()
+ASC_FLAGS=(--noAssert)
 if [[ $BENCH_MEMORY -eq 1 ]]; then
-  MEMORY_ASC_ARGS=(
+  ASC_FLAGS+=(
     --transform ./node_modules/as-heap-analyzer/transform/addHeapAnalyzerInfo.mjs
     --use "BENCH_TRACK_MEMORY=1"
   )
@@ -209,7 +209,7 @@ build_v8() {
   local file="$1"
   local output="$2"
 
-  npx asc "$file" -o "${output}.tmp" -O3 --converge --noAssert --uncheckedBehavior always --runtime incremental --enable bulk-memory --exportStart start --exportRuntime "${MEMORY_ASC_ARGS[@]}"
+  npx asc "$file" -o "${output}.tmp" -O3 --converge --uncheckedBehavior always --runtime incremental --enable bulk-memory --exportStart start --exportRuntime "${ASC_FLAGS[@]}"
   optimize_or_fallback "${output}.tmp" "$output" --enable-bulk-memory --enable-nontrapping-float-to-int --enable-tail-call -tnh -iit -ifwl -s 0 -O4
 }
 
@@ -218,7 +218,7 @@ build_wasi() {
   local output="$2"
   local runtime_flag="$3"
 
-  npx asc "$file" -o "$output" -O3 --converge --noAssert --uncheckedBehavior always --runtime incremental --config ./node_modules/@assemblyscript/wasi-shim/asconfig.json --use "$runtime_flag=1" --enable bulk-memory --enable sign-extension --exportRuntime "${MEMORY_ASC_ARGS[@]}"
+  npx asc "$file" -o "$output" -O3 --converge --uncheckedBehavior always --runtime incremental --config ./node_modules/@assemblyscript/wasi-shim/asconfig.json --use "$runtime_flag=1" --enable bulk-memory --enable sign-extension --exportRuntime "${ASC_FLAGS[@]}"
 }
 
 build_wasi_simd() {
@@ -226,14 +226,14 @@ build_wasi_simd() {
   local output="$2"
   local runtime_flag="$3"
 
-  npx asc "$file" -o "$output" -O3 --converge --noAssert --uncheckedBehavior always --runtime incremental --config ./node_modules/@assemblyscript/wasi-shim/asconfig.json --use "$runtime_flag=1" --enable bulk-memory --enable sign-extension --enable simd --exportRuntime "${MEMORY_ASC_ARGS[@]}"
+  npx asc "$file" -o "$output" -O3 --converge --uncheckedBehavior always --runtime incremental --config ./node_modules/@assemblyscript/wasi-shim/asconfig.json --use "$runtime_flag=1" --enable bulk-memory --enable sign-extension --enable simd --exportRuntime "${ASC_FLAGS[@]}"
 }
 
 build_v8_simd() {
   local file="$1"
   local output="$2"
 
-  npx asc "$file" -o "${output}.tmp" -O3 --converge --noAssert --uncheckedBehavior always --runtime incremental --enable bulk-memory --enable simd --exportStart start --exportRuntime "${MEMORY_ASC_ARGS[@]}"
+  npx asc "$file" -o "${output}.tmp" -O3 --converge --uncheckedBehavior always --runtime incremental --enable bulk-memory --enable simd --exportStart start --exportRuntime "${ASC_FLAGS[@]}"
   optimize_or_fallback "${output}.tmp" "$output" --enable-bulk-memory --enable-simd --enable-nontrapping-float-to-int --enable-tail-call -tnh -iit -ifwl -s 0 -O4
 }
 

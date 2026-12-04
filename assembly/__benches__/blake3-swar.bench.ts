@@ -43,6 +43,28 @@ bench(
 dumpToFile("blake3-swar-4k");
 
 bench(
+  "blake3-swar-6k",
+  () => {
+    hash(INPUT_1M, 6 * 1024, OUT);
+    blackbox(load<u64>(OUT));
+  },
+  4_000,
+  6 * 1024,
+);
+dumpToFile("blake3-swar-6k");
+
+bench(
+  "blake3-swar-8k",
+  () => {
+    hash(INPUT_1M, 8 * 1024, OUT);
+    blackbox(load<u64>(OUT));
+  },
+  4_000,
+  8 * 1024,
+);
+dumpToFile("blake3-swar-8k");
+
+bench(
   "blake3-swar-64k",
   () => {
     hash(INPUT_1M, 65536, OUT);
