@@ -17,7 +17,10 @@ import ChartDataLabels from "chartjs-plugin-datalabels";
 import { MODE_BARS, INK } from "./palette.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..", "..");
-const LOGS_DIR = path.join(ROOT, "build", "logs", "as");
+const LOGS_DIR = path.resolve(
+  ROOT,
+  process.env.BENCH_CHART_LOGS_DIR ?? "build/logs/as",
+);
 
 const RAW_RUNTIME = (process.env.BENCH_CHART_RUNTIME ?? "v8")
   .trim()
@@ -59,6 +62,8 @@ export function subtitle() {
         execSync("git rev-parse --short HEAD", { cwd: ROOT }).toString().trim(),
     );
   } catch {}
+  const host = process.env.BENCH_CHART_HOST?.trim();
+  if (host) tokens.push(host);
   tokens.push("runtime: " + RUNTIME);
   return tokens.join(" • ");
 }
@@ -203,6 +208,7 @@ export function generateChart(config, outPath) {
     width: 1000,
     height: 600,
     type: isSvg ? "svg" : "png",
+    backgroundColour: "white",
     chartCallback: (ChartJS) => ChartJS.register(ChartDataLabels),
   });
 

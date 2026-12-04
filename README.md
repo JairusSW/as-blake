@@ -101,13 +101,18 @@ Notes:
 
 ## Performance
 
-Throughput at 1 MiB on an AMD Ryzen 7800X3D:
+One-shot throughput in MiB/s for as-blake 0.2.0. Each cell shows SWAR → SIMD.
+Both hosts ran byte-identical Wasm modules. V8 ran through d8 with optimizing
+compilation, and the V8 versions and background workloads differed by host.
 
-| runtime | SWAR | SIMD | speedup |
-| --- | ---: | ---: | ---: |
-| V8 | 845 MB/s | 1926 MB/s | 2.3x |
-| WAVM | 957 MB/s | 2954 MB/s | 3.1x |
-| wazero | 896 MB/s | 1369 MB/s | 1.5x |
+| Host | Runtime | 6 KiB | 8 KiB | 1 MiB |
+| --- | --- | ---: | ---: | ---: |
+| M4 Max | V8 | 1,064 → 1,782 | 1,074 → 1,497 | 1,060 → 1,864 |
+| M4 Max | WAVM | 1,198 → 2,205 | 1,214 → 1,748 | 1,204 → 2,039 |
+| M4 Max | wazero | 981 → 1,368 | 978 → 1,102 | 978 → 1,369 |
+| Ryzen 7 7800X3D | V8 | 848 → 1,460 | 847 → 1,348 | 840 → 2,028 |
+| Ryzen 7 7800X3D | WAVM | 962 → 1,890 | 961 → 1,832 | 948 → 2,987 |
+| Ryzen 7 7800X3D | wazero | 895 → 1,153 | 895 → 1,002 | 888 → 1,369 |
 
 The SIMD path uses four-wide batches above 4 KiB and a two-chunk kernel for the
 tail. One-shot inputs in the ranges (5 KiB, 6 KiB] and (7 KiB, 8 KiB] compress
@@ -115,8 +120,12 @@ one scalar chunk alongside four SIMD chunks, saving a scalar pass in the tail.
 This size-based schedule is the default on both ARM64 and x64. Inputs up to
 2 KiB use the scalar stream.
 
+[Full results and toolchain versions](./docs/benchmarks/v0.2.0/results.json) ·
+[M4 Max charts](./docs/benchmarks/v0.2.0/m4-max/) ·
+[Ryzen charts](./docs/benchmarks/v0.2.0/ryzen-7800x3d/)
+
 <p align="center">
-<img src="https://raw.githubusercontent.com/JairusSW/as-blake/refs/heads/docs/charts/v0.1.0/04-914834e/blake3-wavm.png" alt="dtoa (f64) latency vs the AssemblyScript stdlib, by input complexity">
+<img src="https://raw.githubusercontent.com/JairusSW/blake-as/refs/heads/main/docs/benchmarks/v0.2.0/ryzen-7800x3d/blake3-wavm.png" alt="BLAKE3 SWAR and SIMD throughput in WAVM on Ryzen 7 7800X3D">
 </p>
 
 ## Development

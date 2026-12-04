@@ -1,6 +1,6 @@
 {
   "name": "as-blake",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Portable, SIMD-accelerated BLAKE3 for AssemblyScript - SWAR and degree-4 SIMD, dispatched at compile time.",
   "type": "module",
   "license": "MIT",

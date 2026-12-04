@@ -4,6 +4,20 @@ All notable changes to this project are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com/); versions follow
 [SemVer](https://semver.org/).
 
+## [0.2.0] - 2026-12-04
+
+### Changed
+
+- One-shot SIMD hashing now interleaves one scalar chunk with four SIMD chunks
+  for inputs just above 5 KiB through 6 KiB and just above 7 KiB through 8 KiB.
+  The same size-based schedule is used on ARM64 and x64.
+- Refreshed the throughput benchmarks and added 6 KiB and 8 KiB inputs to
+  exercise the mixed path.
+
+### Added
+
+- Digest checks at each boundary of the mixed SIMD/scalar path.
+
 ## [0.1.1] - 2026-06-08
 
 ### Changed
@@ -29,4 +43,5 @@ First release. Portable, SIMD-accelerated BLAKE3 for AssemblyScript.
 - Correctness: official BLAKE3 test vectors in-wasm, plus cross-validation of
   the SWAR and SIMD paths against `@noble/hashes`.
 
+[0.2.0]: https://github.com/JairusSW/blake-as/compare/8fe38da...cb45b1d
 [0.1.0]: https://github.com/JairusSW/as-blake/releases/tag/v0.1.0

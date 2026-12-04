@@ -1,0 +1,639 @@
+{
+  "version": "0.2.0",
+  "source": "cb45b1dd4fa9ee028852312234f1f387c2b92b89",
+  "dateUtc": "2026-12-04",
+  "assemblyscript": "0.28.17",
+  "command": "npm run bench -- --v8 --wavm --wazero",
+  "hosts": [
+    {
+      "host": "m4-max",
+      "cpu": "Apple M4 Max",
+      "platform": "ARM64 macOS",
+      "v8": "15.2.20",
+      "wavmLlvm": "21.1.8",
+      "wazero": "1.12.0",
+      "binaryen": 130,
+      "benchmarks": {
+        "v8": [
+          {
+            "mode": "swar",
+            "bytes": 64,
+            "operations": 18000000,
+            "elapsedMs": 1004.037,
+            "mibPerSecond": 1094.215
+          },
+          {
+            "mode": "simd",
+            "bytes": 64,
+            "operations": 18200000,
+            "elapsedMs": 1003.818,
+            "mibPerSecond": 1106.615
+          },
+          {
+            "mode": "swar",
+            "bytes": 1024,
+            "operations": 1160000,
+            "elapsedMs": 1003.0420000000001,
+            "mibPerSecond": 1129.377
+          },
+          {
+            "mode": "simd",
+            "bytes": 1024,
+            "operations": 1200000,
+            "elapsedMs": 1006.3409999999999,
+            "mibPerSecond": 1164.491
+          },
+          {
+            "mode": "swar",
+            "bytes": 4096,
+            "operations": 280000,
+            "elapsedMs": 1005.0970000000002,
+            "mibPerSecond": 1088.203
+          },
+          {
+            "mode": "simd",
+            "bytes": 4096,
+            "operations": 275000,
+            "elapsedMs": 1010.538,
+            "mibPerSecond": 1063.017
+          },
+          {
+            "mode": "swar",
+            "bytes": 6144,
+            "operations": 184000,
+            "elapsedMs": 1013.2610000000004,
+            "mibPerSecond": 1064.015
+          },
+          {
+            "mode": "simd",
+            "bytes": 6144,
+            "operations": 308000,
+            "elapsedMs": 1012.5359999999996,
+            "mibPerSecond": 1782.344
+          },
+          {
+            "mode": "swar",
+            "bytes": 8192,
+            "operations": 140000,
+            "elapsedMs": 1018.5930000000003,
+            "mibPerSecond": 1073.785
+          },
+          {
+            "mode": "simd",
+            "bytes": 8192,
+            "operations": 196000,
+            "elapsedMs": 1022.5540000000001,
+            "mibPerSecond": 1497.476
+          },
+          {
+            "mode": "swar",
+            "bytes": 65536,
+            "operations": 17000,
+            "elapsedMs": 1020.5450000000001,
+            "mibPerSecond": 1041.11
+          },
+          {
+            "mode": "simd",
+            "bytes": 65536,
+            "operations": 29500,
+            "elapsedMs": 1009.3130000000001,
+            "mibPerSecond": 1826.738
+          },
+          {
+            "mode": "swar",
+            "bytes": 1048576,
+            "operations": 1080,
+            "elapsedMs": 1018.402,
+            "mibPerSecond": 1060.485
+          },
+          {
+            "mode": "simd",
+            "bytes": 1048576,
+            "operations": 1890,
+            "elapsedMs": 1013.6970000000001,
+            "mibPerSecond": 1864.462
+          }
+        ],
+        "wavm": [
+          {
+            "mode": "swar",
+            "bytes": 64,
+            "operations": 20300000,
+            "elapsedMs": 1004.272666990757,
+            "mibPerSecond": 1233.742
+          },
+          {
+            "mode": "simd",
+            "bytes": 64,
+            "operations": 19300000,
+            "elapsedMs": 1000.1363330036402,
+            "mibPerSecond": 1177.818
+          },
+          {
+            "mode": "swar",
+            "bytes": 1024,
+            "operations": 1300000,
+            "elapsedMs": 1001.2367920130491,
+            "mibPerSecond": 1267.963
+          },
+          {
+            "mode": "simd",
+            "bytes": 1024,
+            "operations": 1340000,
+            "elapsedMs": 1007.3091659992933,
+            "mibPerSecond": 1299.098
+          },
+          {
+            "mode": "swar",
+            "bytes": 4096,
+            "operations": 315000,
+            "elapsedMs": 1009.7736250013113,
+            "mibPerSecond": 1218.559
+          },
+          {
+            "mode": "simd",
+            "bytes": 4096,
+            "operations": 305000,
+            "elapsedMs": 1013.0964580029249,
+            "mibPerSecond": 1176.005
+          },
+          {
+            "mode": "swar",
+            "bytes": 6144,
+            "operations": 208000,
+            "elapsedMs": 1017.3949589878321,
+            "mibPerSecond": 1197.912
+          },
+          {
+            "mode": "simd",
+            "bytes": 6144,
+            "operations": 380000,
+            "elapsedMs": 1009.9690419882536,
+            "mibPerSecond": 2204.585
+          },
+          {
+            "mode": "swar",
+            "bytes": 8192,
+            "operations": 156000,
+            "elapsedMs": 1003.6117089986801,
+            "mibPerSecond": 1214.364
+          },
+          {
+            "mode": "simd",
+            "bytes": 8192,
+            "operations": 224000,
+            "elapsedMs": 1000.9162500053644,
+            "mibPerSecond": 1748.398
+          },
+          {
+            "mode": "swar",
+            "bytes": 65536,
+            "operations": 19500,
+            "elapsedMs": 1021.470208004117,
+            "mibPerSecond": 1193.133
+          },
+          {
+            "mode": "simd",
+            "bytes": 65536,
+            "operations": 33000,
+            "elapsedMs": 1011.4549590051174,
+            "mibPerSecond": 2039.142
+          },
+          {
+            "mode": "swar",
+            "bytes": 1048576,
+            "operations": 1230,
+            "elapsedMs": 1021.682250007987,
+            "mibPerSecond": 1203.897
+          },
+          {
+            "mode": "simd",
+            "bytes": 1048576,
+            "operations": 2040,
+            "elapsedMs": 1000.2963330000639,
+            "mibPerSecond": 2039.396
+          }
+        ],
+        "wazero": [
+          {
+            "mode": "swar",
+            "bytes": 64,
+            "operations": 13900000,
+            "elapsedMs": 1002.8781660050154,
+            "mibPerSecond": 845.954
+          },
+          {
+            "mode": "simd",
+            "bytes": 64,
+            "operations": 12700000,
+            "elapsedMs": 1006.9840840101242,
+            "mibPerSecond": 769.77
+          },
+          {
+            "mode": "swar",
+            "bytes": 1024,
+            "operations": 1040000,
+            "elapsedMs": 1000.9981250017881,
+            "mibPerSecond": 1014.612
+          },
+          {
+            "mode": "simd",
+            "bytes": 1024,
+            "operations": 1060000,
+            "elapsedMs": 1015.7745830118656,
+            "mibPerSecond": 1019.081
+          },
+          {
+            "mode": "swar",
+            "bytes": 4096,
+            "operations": 255000,
+            "elapsedMs": 1012.419458001852,
+            "mibPerSecond": 983.875
+          },
+          {
+            "mode": "simd",
+            "bytes": 4096,
+            "operations": 225000,
+            "elapsedMs": 1013.3464999943972,
+            "mibPerSecond": 867.33
+          },
+          {
+            "mode": "swar",
+            "bytes": 6144,
+            "operations": 168000,
+            "elapsedMs": 1003.9038750082254,
+            "mibPerSecond": 980.547
+          },
+          {
+            "mode": "simd",
+            "bytes": 6144,
+            "operations": 236000,
+            "elapsedMs": 1010.7260839939117,
+            "mibPerSecond": 1368.138
+          },
+          {
+            "mode": "swar",
+            "bytes": 8192,
+            "operations": 128000,
+            "elapsedMs": 1022.5059159994125,
+            "mibPerSecond": 977.989
+          },
+          {
+            "mode": "simd",
+            "bytes": 8192,
+            "operations": 144000,
+            "elapsedMs": 1021.3241249918938,
+            "mibPerSecond": 1101.511
+          },
+          {
+            "mode": "swar",
+            "bytes": 65536,
+            "operations": 16000,
+            "elapsedMs": 1019.5296249985695,
+            "mibPerSecond": 980.844
+          },
+          {
+            "mode": "simd",
+            "bytes": 65536,
+            "operations": 21500,
+            "elapsedMs": 1019.9837909936905,
+            "mibPerSecond": 1317.423
+          },
+          {
+            "mode": "swar",
+            "bytes": 1048576,
+            "operations": 990,
+            "elapsedMs": 1012.4039580076933,
+            "mibPerSecond": 977.871
+          },
+          {
+            "mode": "simd",
+            "bytes": 1048576,
+            "operations": 1380,
+            "elapsedMs": 1007.7785000056028,
+            "mibPerSecond": 1369.349
+          }
+        ]
+      }
+    },
+    {
+      "host": "ryzen-7800x3d",
+      "cpu": "AMD Ryzen 7 7800X3D",
+      "platform": "x64 Linux",
+      "v8": "15.5.4",
+      "wavmLlvm": "21.1.8",
+      "wazero": "1.12.0",
+      "binaryen": 108,
+      "benchmarks": {
+        "v8": [
+          {
+            "mode": "swar",
+            "bytes": 64,
+            "operations": 12700000,
+            "elapsedMs": 1004.984,
+            "mibPerSecond": 771.302
+          },
+          {
+            "mode": "simd",
+            "bytes": 64,
+            "operations": 12700000,
+            "elapsedMs": 1002.951,
+            "mibPerSecond": 772.866
+          },
+          {
+            "mode": "swar",
+            "bytes": 1024,
+            "operations": 920000,
+            "elapsedMs": 1014.4559999999999,
+            "mibPerSecond": 885.635
+          },
+          {
+            "mode": "simd",
+            "bytes": 1024,
+            "operations": 920000,
+            "elapsedMs": 1006.0130000000001,
+            "mibPerSecond": 893.067
+          },
+          {
+            "mode": "swar",
+            "bytes": 4096,
+            "operations": 220000,
+            "elapsedMs": 1008.887,
+            "mibPerSecond": 851.805
+          },
+          {
+            "mode": "simd",
+            "bytes": 4096,
+            "operations": 250000,
+            "elapsedMs": 1002.7070000000003,
+            "mibPerSecond": 973.926
+          },
+          {
+            "mode": "swar",
+            "bytes": 6144,
+            "operations": 148000,
+            "elapsedMs": 1022.373,
+            "mibPerSecond": 848.21
+          },
+          {
+            "mode": "simd",
+            "bytes": 6144,
+            "operations": 252000,
+            "elapsedMs": 1011.3870000000002,
+            "mibPerSecond": 1459.938
+          },
+          {
+            "mode": "swar",
+            "bytes": 8192,
+            "operations": 112000,
+            "elapsedMs": 1033.6199999999994,
+            "mibPerSecond": 846.539
+          },
+          {
+            "mode": "simd",
+            "bytes": 8192,
+            "operations": 176000,
+            "elapsedMs": 1019.6599999999999,
+            "mibPerSecond": 1348.489
+          },
+          {
+            "mode": "swar",
+            "bytes": 65536,
+            "operations": 13500,
+            "elapsedMs": 1002.0369999999994,
+            "mibPerSecond": 842.035
+          },
+          {
+            "mode": "simd",
+            "bytes": 65536,
+            "operations": 31000,
+            "elapsedMs": 1010.0640000000003,
+            "mibPerSecond": 1918.195
+          },
+          {
+            "mode": "swar",
+            "bytes": 1048576,
+            "operations": 870,
+            "elapsedMs": 1035.138,
+            "mibPerSecond": 840.468
+          },
+          {
+            "mode": "simd",
+            "bytes": 1048576,
+            "operations": 2040,
+            "elapsedMs": 1006.1529999999993,
+            "mibPerSecond": 2027.525
+          }
+        ],
+        "wavm": [
+          {
+            "mode": "swar",
+            "bytes": 64,
+            "operations": 15000000,
+            "elapsedMs": 1001.4771620035172,
+            "mibPerSecond": 914.177
+          },
+          {
+            "mode": "simd",
+            "bytes": 64,
+            "operations": 14400000,
+            "elapsedMs": 1005.3336689770222,
+            "mibPerSecond": 874.243
+          },
+          {
+            "mode": "swar",
+            "bytes": 1024,
+            "operations": 1040000,
+            "elapsedMs": 1007.422446012497,
+            "mibPerSecond": 1008.142
+          },
+          {
+            "mode": "simd",
+            "bytes": 1024,
+            "operations": 1040000,
+            "elapsedMs": 1007.055930018425,
+            "mibPerSecond": 1008.509
+          },
+          {
+            "mode": "swar",
+            "bytes": 4096,
+            "operations": 250000,
+            "elapsedMs": 1011.3021540045738,
+            "mibPerSecond": 965.649
+          },
+          {
+            "mode": "simd",
+            "bytes": 4096,
+            "operations": 320000,
+            "elapsedMs": 1009.6226490139961,
+            "mibPerSecond": 1238.086
+          },
+          {
+            "mode": "swar",
+            "bytes": 6144,
+            "operations": 168000,
+            "elapsedMs": 1023.3073579967022,
+            "mibPerSecond": 961.954
+          },
+          {
+            "mode": "simd",
+            "bytes": 6144,
+            "operations": 324000,
+            "elapsedMs": 1004.637746989727,
+            "mibPerSecond": 1889.674
+          },
+          {
+            "mode": "swar",
+            "bytes": 8192,
+            "operations": 124000,
+            "elapsedMs": 1008.4339820146561,
+            "mibPerSecond": 960.648
+          },
+          {
+            "mode": "simd",
+            "bytes": 8192,
+            "operations": 236000,
+            "elapsedMs": 1006.2581669986248,
+            "mibPerSecond": 1832.283
+          },
+          {
+            "mode": "swar",
+            "bytes": 65536,
+            "operations": 15500,
+            "elapsedMs": 1019.9552659988403,
+            "mibPerSecond": 949.797
+          },
+          {
+            "mode": "simd",
+            "bytes": 65536,
+            "operations": 44500,
+            "elapsedMs": 1004.3019800186157,
+            "mibPerSecond": 2769.336
+          },
+          {
+            "mode": "swar",
+            "bytes": 1048576,
+            "operations": 960,
+            "elapsedMs": 1013.06390401721,
+            "mibPerSecond": 947.62
+          },
+          {
+            "mode": "simd",
+            "bytes": 1048576,
+            "operations": 3000,
+            "elapsedMs": 1004.3582170009613,
+            "mibPerSecond": 2986.982
+          }
+        ],
+        "wazero": [
+          {
+            "mode": "swar",
+            "bytes": 64,
+            "operations": 11100000,
+            "elapsedMs": 1001.1948379874229,
+            "mibPerSecond": 676.682
+          },
+          {
+            "mode": "simd",
+            "bytes": 64,
+            "operations": 10300000,
+            "elapsedMs": 1003.2353709936142,
+            "mibPerSecond": 626.635
+          },
+          {
+            "mode": "swar",
+            "bytes": 1024,
+            "operations": 960000,
+            "elapsedMs": 1006.5242440104485,
+            "mibPerSecond": 931.423
+          },
+          {
+            "mode": "simd",
+            "bytes": 1024,
+            "operations": 960000,
+            "elapsedMs": 1005.0157720148563,
+            "mibPerSecond": 932.821
+          },
+          {
+            "mode": "swar",
+            "bytes": 4096,
+            "operations": 235000,
+            "elapsedMs": 1021.3960419893265,
+            "mibPerSecond": 898.739
+          },
+          {
+            "mode": "simd",
+            "bytes": 4096,
+            "operations": 210000,
+            "elapsedMs": 1009.8281539976597,
+            "mibPerSecond": 812.329
+          },
+          {
+            "mode": "swar",
+            "bytes": 6144,
+            "operations": 156000,
+            "elapsedMs": 1021.6364749968052,
+            "mibPerSecond": 894.704
+          },
+          {
+            "mode": "simd",
+            "bytes": 6144,
+            "operations": 200000,
+            "elapsedMs": 1016.5176160037518,
+            "mibPerSecond": 1152.833
+          },
+          {
+            "mode": "swar",
+            "bytes": 8192,
+            "operations": 116000,
+            "elapsedMs": 1012.7813990116119,
+            "mibPerSecond": 894.813
+          },
+          {
+            "mode": "simd",
+            "bytes": 8192,
+            "operations": 132000,
+            "elapsedMs": 1028.6915140151978,
+            "mibPerSecond": 1002.487
+          },
+          {
+            "mode": "swar",
+            "bytes": 65536,
+            "operations": 14500,
+            "elapsedMs": 1018.368380010128,
+            "mibPerSecond": 889.904
+          },
+          {
+            "mode": "simd",
+            "bytes": 65536,
+            "operations": 21500,
+            "elapsedMs": 1017.7526130080223,
+            "mibPerSecond": 1320.311
+          },
+          {
+            "mode": "swar",
+            "bytes": 1048576,
+            "operations": 900,
+            "elapsedMs": 1013.3613510131836,
+            "mibPerSecond": 888.133
+          },
+          {
+            "mode": "simd",
+            "bytes": 1048576,
+            "operations": 1380,
+            "elapsedMs": 1007.9405919909477,
+            "mibPerSecond": 1369.128
+          }
+        ]
+      }
+    }
+  ],
+  "wasmSha256": {
+    "blake3-simd.bench.v8.wasm": "aeb7a6d727ecf12a7dfdc0aab2c1e2a92092dc7e7e113426c9ae37a01336d5c2",
+    "blake3-simd.bench.wavm.wasm": "826714aa803fce44e002ea659751eb7999f4f1091e4c3189b41ad901d6c1b6d9",
+    "blake3-simd.bench.wazero.wasm": "77036c08a95eb887b3946ece3ada95cfe96fc9daf665b964ee3e5b5d821eb89a",
+    "blake3-swar.bench.v8.wasm": "5dcb54d5e34cd402b4add2106c8ae0a3a78a98f55848228e9373c8da7b41cb58",
+    "blake3-swar.bench.wavm.wasm": "0c38cf045e2ae8a29b108dc3b2f8e0650b257ff872f2885070d6e667e9537593",
+    "blake3-swar.bench.wazero.wasm": "d70a3ff2bbf7b2c961559a5d20e16bdf7823158eab665d066a2f8d25588fbc20"
+  }
+}
